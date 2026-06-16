@@ -1,0 +1,9 @@
+# Exclude large files from Vercel deployment
+# Vercel has a 100MB file size limit
+
+# Large video files - compress these or host externally
+public/media/conrad-video.mp4
+
+# Build artifacts (should be rebuilt on Vercel)
+.next
+node_modules
