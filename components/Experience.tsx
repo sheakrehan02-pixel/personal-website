@@ -38,13 +38,13 @@ const categories: Category[] = [
     name: 'Clinical',
     photo: 'iss061e058345',
     caption: 'Andrew Morgan on a spacewalk',
-    metric: `${hours}${placements.some(item => item.ongoing) ? '+' : ''}`,
+    metric: `${hours}`,
     label: `Shadowing hours across ${placements.length} placements`,
     entries: experiences.map(item => ({
       ...item,
       result: item.result
         ?? (item.hours
-          ? `${item.location} · ${item.hours}${item.ongoing ? '+' : ''} hours${item.title === 'Lifted Hospice' ? '' : ' shadowing'}`
+          ? `${item.location} · ${item.hours} hours${item.title === 'Lifted Hospice' ? '' : ' shadowing'}`
           : `${item.location} · Volunteer`),
     })),
   },
