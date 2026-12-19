@@ -1,156 +1,28 @@
-# Rehan Sheak - Personal Website
+# Rehan Sheak
 
-A cinematic, highly interactive, narrative-driven personal website inspired by Unseen Studio. Built with Next.js, TypeScript, Framer Motion, and GSAP.
+Next.js portfolio with a space gallery, local audio, and a four-person Mount Rushmore photomontage.
 
-## 🚀 Features
+Run `npm ci` and `npm run dev`, then open [localhost:3000](http://localhost:3000). Stop development before running `npm run build` and `npm start`.
 
-- **Interactive Entry Overlay**: 3D rotating cube with smooth animations
-- **Custom Cursor**: Magnetic, interactive cursor with multiple states
-- **Smooth Scrolling**: Lenis-powered smooth scroll experience
-- **Media Gallery**: Full-featured image and video gallery with filters
-- **Media Showcase**: Immersive project presentations
-- **Audio Player**: Background music with credits (Prod. Fred Irie)
-- **Responsive Design**: Fully adaptive for mobile and desktop
-- **Advanced Animations**: GSAP ScrollTrigger and Framer Motion
+Edit projects, school data, and experience in `lib/portfolio.ts`. Search that file for `type texts here` to fill the personal copy. Competition source links describe event sizes and formats, not individual rankings. If `public/media/conrad-video.mp4` is present at build time, BlindAid includes its presentation. The large original video is not committed or deployed.
 
-## 🛠️ Tech Stack
+Academic stats and projects each reference a Blender render by name. Keep its silent MP4 and matching WebP still together in `public/space/`. Only visible animations play; visitors who prefer reduced motion get the stills.
 
-- **Framework**: Next.js 14+
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
-- **Animations**: Framer Motion, GSAP ScrollTrigger
-- **Smooth Scroll**: Lenis
-- **3D Graphics**: Three.js (ready for future enhancements)
+## Credits
 
-## 📦 Installation
+- Mars, Saturn, Saturn’s rings and the Moon: [Solar System Scope textures](https://www.solarsystemscope.com/textures/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), mapped and relit in Blender.
+- NASA: [Atlantis, STS-132](https://images.nasa.gov/details/iss023e044604) (cut out and composited), [Hubble, STS-125](https://images.nasa.gov/details/s125e012033) and [Eagle, Apollo 11](https://images.nasa.gov/details/as11-44-6642). The black hole is an AI illustration.
+- Experience: cropped and color-graded NASA images of [Endeavour](https://images.nasa.gov/details/KSC-00pp1806), [Andrew Morgan](https://images.nasa.gov/details/iss061e058345), [guitar in orbit](https://images.nasa.gov/details/iss022e068631), the [ISS Cupola](https://images.nasa.gov/details/iss038e013587) and [Earthset](https://images.nasa.gov/details/art002e021278).
+- Manrope, SIL Open Font License (`app/manrope-LICENSE.txt`).
+- Soundtrack: Throttle — For Me, Dreamer, Japan, Cities. Local files supplied by the site owner. Verify web playback and redistribution rights before publishing.
 
-```bash
-# Install dependencies
-npm install
+### My Mount Rushmore
 
-# Run development server
-npm run dev
+The [layered Photoshop document](artwork/Mount%20Rushmore.psd) and its WebP export are licensed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The site serves only the WebP. The granite was cloned and reshaped from [Mount Rushmore detail view](https://commons.wikimedia.org/wiki/File:Mount_Rushmore_detail_view_(100MP).jpg) by Thomas Wolf, [www.foto-tw.de](https://www.foto-tw.de) / Wikimedia Commons / CC BY-SA 3.0.
 
-# Build for production
-npm run build
+Portraits were cropped, masked, color-graded and textured for the montage. Sources, from left to right:
 
-# Start production server
-npm start
-```
-
-## 🎵 Audio Setup
-
-1. Download the audio from: https://www.youtube.com/watch?v=mSVOyLA5cqw
-2. Convert to MP3 format
-3. Save as `public/audio/background.mp3`
-4. See `public/audio/README.md` for detailed instructions
-
-**Credits**: Music by Prod. Fred Irie
-
-## 🖼️ Media Setup
-
-1. Add your images and videos to `public/media/`
-2. Update the media arrays in:
-   - `components/sections/MediaGallery.tsx`
-   - `components/sections/MediaShowcase.tsx`
-3. See `public/media/README.md` for detailed instructions
-
-## 📁 Project Structure
-
-```
-├── app/
-│   ├── layout.tsx          # Root layout with global components
-│   ├── page.tsx            # Main page with all sections
-│   └── globals.css         # Global styles and CSS variables
-├── components/
-│   ├── sections/           # Page sections
-│   │   ├── Hero.tsx
-│   │   ├── Identity.tsx
-│   │   ├── Projects.tsx
-│   │   ├── MediaGallery.tsx
-│   │   ├── MediaShowcase.tsx
-│   │   └── ...
-│   ├── AudioPlayer.tsx     # Background music player
-│   ├── CustomCursor.tsx    # Interactive cursor
-│   ├── EntryOverlay.tsx    # Entry screen
-│   ├── Navigation.tsx      # Navigation menu
-│   ├── RippleEffect.tsx   # Click ripple effects
-│   └── ...
-└── public/
-    ├── audio/              # Audio files
-    └── media/              # Images and videos
-```
-
-## 🎨 Color Palette
-
-The website uses a serene coastline-inspired color palette:
-- **Foreground**: Pale yellow/cream (#F0E0B0)
-- **Background**: Deep charcoal (#1A1A1A)
-- **Accent**: Dusty rose (#C7A7A7)
-- **Muted**: Purple-gray (#8C7F8C)
-
-## 🎯 Key Sections
-
-1. **Hero**: Full-screen introduction with letter-by-letter animation
-2. **Identity**: Pinned text with scroll-triggered word reveals
-3. **Projects**: Detailed project case studies
-4. **Research**: Research experience and achievements
-5. **Media Gallery**: Filterable image and video gallery
-6. **Media Showcase**: Immersive project presentations
-7. **Contact**: Contact information and footer
-
-## 🔧 Customization
-
-### Adding New Sections
-
-1. Create a new component in `components/sections/`
-2. Import and add to `app/page.tsx`
-3. Add navigation item in `components/Navigation.tsx`
-
-### Modifying Colors
-
-Update CSS variables in `app/globals.css`:
-
-```css
-:root {
-  --foreground: #F0E0B0;
-  --background: #1A1A1A;
-  --dusty-rose: #C7A7A7;
-  /* ... */
-}
-```
-
-### Adjusting Animations
-
-- GSAP animations: Modify ScrollTrigger configs in section components
-- Framer Motion: Adjust `whileInView`, `initial`, `animate` props
-
-## 🐛 Troubleshooting
-
-### Cursor Error
-If you see "closest is not a function", ensure you're using the latest version of `CustomCursor.tsx` which includes proper type checking.
-
-### Audio Not Playing
-1. Check that `public/audio/background.mp3` exists
-2. Verify file format (MP3 recommended)
-3. Check browser console for errors
-
-### Media Not Loading
-1. Verify file paths in media arrays
-2. Check that files exist in `public/media/`
-3. Use browser DevTools Network tab to debug
-
-## 📝 License
-
-This project is private and personal.
-
-## 🙏 Credits
-
-- **Design Inspiration**: Unseen Studio (unseen.co)
-- **Music**: Prod. Fred Irie - https://www.youtube.com/watch?v=mSVOyLA5cqw
-- **Animations**: GSAP, Framer Motion
-- **Fonts**: Inter, IBM Plex Mono
-
----
-
-Built with ❤️ by Rehan Sheak
+- [Isaac Newton, 1689](https://commons.wikimedia.org/wiki/File:Portrait_of_Sir_Isaac_Newton,_1689_(brightened).jpg) — oil portrait by Godfrey Kneller.
+- [Albert Einstein, 1947](https://commons.wikimedia.org/wiki/File:Albert_Einstein_Head_cleaned.jpg) — Oren Jack Turner.
+- [Richard Feynman, 1939](https://commons.wikimedia.org/wiki/File:Richard_Feynman_1939_MIT_yearbook_portrait.jpg) — MIT Technique yearbook.
+- [J. Robert Oppenheimer, 1944](https://commons.wikimedia.org/wiki/File:Oppenheimer_(cropped).jpg) — U.S. National Archives.
