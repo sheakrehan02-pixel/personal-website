@@ -32,7 +32,7 @@ export function Projects({ video }: { video: boolean }) {
                 {project.sources && <CompetitionSources sources={project.sources} />}
                 {project.links && <CompetitionSources sources={project.links} heading="Project links" />}
                 {project.figures?.map(figure => (
-                  <figure className="evidence" key={figure.src}>
+                  <figure className={`evidence${figure.src.includes('orbitalis') ? ' conrad-mail' : ''}`} key={figure.src}>
                     <Image src={figure.src} alt={figure.alt} width={figure.width} height={figure.height} unoptimized />
                     <figcaption className="mono">{figure.caption}</figcaption>
                   </figure>

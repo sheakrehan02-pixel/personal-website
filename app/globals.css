@@ -180,6 +180,8 @@ h2 { font-size: clamp(48px, 6.1vw, 108px); letter-spacing: -.067em; font-weight:
 .project-info summary { margin-block: 14px; }
 .project-info video, .evidence img { width: 100%; height: auto; }
 .evidence { margin: 18px 0 0; }
+.evidence img { border: 1px solid var(--line); filter: brightness(.9) saturate(.94); }
+.evidence.conrad-mail img { filter: none; }
 .evidence figcaption { margin-top: 10px; color: var(--muted); }
 .competition-sources { display: grid; justify-items: start; gap: 5px; margin-block: 18px; border-left: 1px solid #ff945680; padding-left: 16px; }
 .competition-sources .mono { margin-bottom: 3px; color: var(--amber); font-size: 10px; }
