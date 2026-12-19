@@ -5,22 +5,24 @@ import { useState } from 'react';
 import { achievements, activities, experiences, goals, skillCategories } from '@/lib/portfolio';
 import { Arrow, CompetitionSources, Star } from './Marks';
 
+type Entry = {
+  title: string;
+  date?: string;
+  result?: string;
+  description: string;
+  sources?: { label: string; href: string }[];
+};
+
 type Category = {
   name: string;
   photo: string;
   caption: string;
   metric: string;
   label: string;
-  entries: {
-    title: string;
-    date?: string;
-    result?: string;
-    description: string;
-    sources?: { label: string; href: string }[];
-  }[];
+  entries: Entry[];
 };
 
-const placements = experiences.filter(item => item.hours !== undefined);
+const placements = experiences.filter(item => item.hours !== undefined && item.title !== 'Lifted Hospice');
 const hours = placements.reduce((sum, item) => sum + (item.hours ?? 0), 0);
 
 const categories: Category[] = [
@@ -28,8 +30,8 @@ const categories: Category[] = [
     name: 'Honors & awards',
     photo: 'KSC-00pp1806',
     caption: 'Endeavour liftoff',
-    metric: '2×',
-    label: 'Conrad Challenge Innovation Stage',
+    metric: '96',
+    label: 'AMC 12A score · AIME qualifier',
     entries: achievements.map(item => ({ ...item, date: item.subtitle })),
   },
   {
@@ -40,17 +42,18 @@ const categories: Category[] = [
     label: `Shadowing hours across ${placements.length} placements`,
     entries: experiences.map(item => ({
       ...item,
-      result: item.hours
-        ? `${item.location} · ${item.hours}${item.ongoing ? '+' : ''} hours shadowing`
-        : `${item.location} · Volunteer`,
+      result: item.result
+        ?? (item.hours
+          ? `${item.location} · ${item.hours}${item.ongoing ? '+' : ''} hours${item.title === 'Lifted Hospice' ? '' : ' shadowing'}`
+          : `${item.location} · Volunteer`),
     })),
   },
   {
     name: 'Activities',
     photo: 'iss022e068631',
     caption: 'Guitar in the ISS Cupola',
-    metric: '20+',
-    label: 'Original instrumental tracks',
+    metric: '3',
+    label: 'Activities and scientific communication',
     entries: activities.map(item => ({ ...item, date: item.period, result: item.role })),
   },
   {
@@ -69,7 +72,7 @@ const categories: Category[] = [
     photo: 'art002e021278',
     caption: 'Earthset from Orion',
     metric: `${goals.length}`,
-    label: 'Areas to explore',
+    label: 'Intellectual interests',
     entries: goals,
   },
 ];
@@ -114,7 +117,7 @@ export default function Experience() {
               </summary>
               <div className="entry-copy">
                 <p>{entry.description}</p>
-                {entry.sources && <CompetitionSources sources={entry.sources} />}
+                {entry.sources && <CompetitionSources sources={entry.sources} heading={selected.name === 'Honors & awards' ? 'Competition figures' : 'Supporting evidence'} />}
               </div>
             </details>
           ))}

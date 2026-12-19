@@ -1,32 +1,40 @@
+export type Source = { label: string; href: string };
+export type Figure = { src: string; alt: string; caption: string; width: number; height: number };
+
 export const introduction = {
-  hero: 'type texts here',
-  about: 'type texts here',
+  hero: 'I am interested in the fundamental principles that govern the physical universe and the complex systems underlying human health.',
+  about: [
+    'My interests span mathematics, physics, medicine, neuroscience, and computational science. Through independent projects, scientific exploration, and interdisciplinary thinking, I explore how ideas from different fields can connect to solve challenging problems.',
+    'I aim to use mathematical and scientific reasoning to contribute to progress in medicine, technology, and our understanding of the natural world.',
+    'I am a student at Centennial High School in Frisco, Texas, with interests spanning mathematics, physics, medicine, neuroscience, and computational science.',
+    'I am particularly interested in understanding complex systems and discovering connections between seemingly different fields. I enjoy exploring how mathematical principles and computational approaches can be applied to questions in physics, biology, and healthcare.',
+    'Through independent programming projects, computational simulations, engineering initiatives, and scientific exploration, I pursue opportunities to connect theoretical understanding with practical applications.',
+    'My long-term goal is to combine medicine and scientific research, particularly by identifying mathematical relationships within healthcare and developing interdisciplinary approaches to complex biomedical problems.',
+  ],
 };
 
 export const scientists = [
-  { id: 'newton', name: 'Isaac Newton', note: 'type texts here' },
-  { id: 'einstein', name: 'Albert Einstein', note: 'type texts here' },
-  { id: 'feynman', name: 'Richard Feynman', note: 'type texts here' },
-  { id: 'oppenheimer', name: 'J. Robert Oppenheimer', note: 'type texts here' },
+  { id: 'newton', name: 'Isaac Newton', note: 'Newton joined mathematics to the physical world: the laws of motion and universal gravitation made celestial and terrestrial mechanics one subject.' },
+  { id: 'einstein', name: 'Albert Einstein', note: 'Einstein recast space, time, and gravity through conceptual thought experiments, showing how a change in first principles can reorganize an entire field.' },
+  { id: 'feynman', name: 'Richard Feynman', note: 'Feynman treated understanding as the ability to rebuild an idea from its mechanism, and he insisted that calculation, intuition, and experiment stay in contact.' },
+  { id: 'oppenheimer', name: 'J. Robert Oppenheimer', note: 'Oppenheimer worked at the meeting point of theoretical physics and large scientific collaboration, where mathematical models had to answer to experiment and consequence.' },
 ];
 
-// These figures describe the competitions, not the entrant's percentile.
-const conrad = [
+const conrad2025 = [
   {
     label: '2024–25 · 5,000 students from 82 countries enrolled',
     href: 'https://conrad.spacecenter.org/conrad-challenge-2024-2025-by-the-numbers/',
   },
+];
+
+const conrad2026 = [
   {
     label: '2025–26 · 1,750+ projects from 70+ countries',
     href: 'https://conrad.spacecenter.org/2026-awards/',
   },
 ];
 
-const dallasFair = [
-  {
-    label: '2025 · 797 projects across both divisions',
-    href: 'https://www.pisd.edu/news-events/plano-isd-headlines/2024-25-photos-and-news/plano-isd-students-earn-top-honors-at-dallas-regional-science-engineering-fair',
-  },
+const dallasFair2026 = [
   {
     label: '2026 · 1,085 projects across both divisions',
     href: 'https://www.pisd.edu/p/~board/plano-isd-headlines-news-4433/post/2026-dallas-regional-science-and-engineering-fair-results',
@@ -35,81 +43,213 @@ const dallasFair = [
 
 export const projects = [
   {
+    title: 'Provolve',
+    animation: 'atom',
+    category: 'Interactive science and mathematical exploration',
+    description: [
+      'Provolve is an independently developed interactive platform exploring science, mathematics, and complex ideas through experimentation, visualization, and intuitive explanations.',
+      'The platform brings together interactive physics scenarios, educational experiences, and mathematical challenges designed to make abstract concepts more accessible. Its goal is to encourage curiosity, conceptual understanding, and scientific exploration through interactive technology.',
+      'The live site is built with HTML, CSS, and JavaScript. What If… uses Three.js for the interactive scenes. An earlier Astro version of the project remains in the repository.',
+    ],
+    outcome: 'Public interactive platform with What If…, Simplify It, and A Problem a Day.',
+    links: [
+      { label: 'Visit Provolve', href: 'https://provolve.net/' },
+      { label: 'GitHub repository', href: 'https://github.com/sheakrehan02-pixel/provolve' },
+      { label: 'What If… · seven physics scenarios', href: 'https://provolve.net/what-if' },
+      { label: 'Simplify It · wave interference', href: 'https://provolve.net/simplify' },
+      { label: 'A Problem a Day · estimation challenge', href: 'https://provolve.net/problem' },
+    ],
+  },
+  {
+    title: 'Alzheimer’s classification pipeline',
+    animation: 'helix',
+    category: 'Independent machine learning · in progress',
+    description: [
+      'An ongoing independent machine-learning project exploring binary classification using a publicly available synthetic Alzheimer’s disease dataset.',
+      'The project implements an end-to-end computational workflow involving data validation, preprocessing, exploratory analysis, model training, and evaluation. The current pipeline processes 2,149 synthetic patient-like records and implements logistic regression and Random Forest classifiers. It also incorporates evaluation approaches including accuracy, F1-score, ROC-AUC, cross-validation, bootstrap confidence intervals, and feature-set ablation.',
+      'The project is an evolving exploration of machine learning, computational biology, and data-driven approaches to understanding biomedical datasets. The dataset is synthetic, the work is not an ADNI study, and the models are not a clinically validated diagnostic tool.',
+    ],
+    outcome: 'Work in progress. Reported scores describe this synthetic file only and do not generalize to real patients.',
+    links: [
+      { label: 'GitHub repository', href: 'https://github.com/sheakrehan02-pixel/alzheimers-classification-pipeline' },
+      { label: 'Original Kaggle dataset', href: 'https://www.kaggle.com/datasets/rabieelkharoua/alzheimers-disease-dataset' },
+    ],
+    figures: [
+      {
+        src: '/evidence/alzheimers-roc-random-forest.webp',
+        alt: 'ROC curve for the random forest on the synthetic Alzheimer’s classification dataset',
+        caption: 'Random forest ROC curve on the synthetic dataset. This is not clinical performance.',
+        width: 1200,
+        height: 896,
+      },
+    ],
+  },
+  {
+    title: 'Ceramic heat-conduction simulation',
+    animation: 'reel',
+    category: 'Computational science-fair project',
+    description: [
+      'A computational science-fair project exploring transient heat conduction through ceramic materials using numerical simulation.',
+      'Implemented in Python, the project models one-dimensional heat transfer through a 20 mm ceramic slab using an explicit finite-difference method. The simulation compares a conventional ceramic model with a simplified phase-change scenario incorporating temperature-dependent effective heat capacity and a latent-heat term.',
+      'The project explores numerical heat-transfer modeling, temperature evolution, and the mathematical representation of thermal behavior. All numerical results are simulation outputs, not experimental measurements.',
+    ],
+    outcome: 'Science-fair computational study. The repository reports model results only; no physical ceramic samples were tested in that code.',
+    links: [
+      { label: 'GitHub repository', href: 'https://github.com/sheakrehan02-pixel/ceramic-heat-conduction-simulation' },
+    ],
+    sources: dallasFair2026,
+    figures: [
+      {
+        src: '/evidence/science-fair-board.webp',
+        alt: 'Science-fair project board titled Self-Healing Heat-Adaptive Bioceramics for Wildfire-Resistant Construction',
+        caption: 'My science-fair project board.',
+        width: 1024,
+        height: 789,
+      },
+      {
+        src: '/evidence/ceramic-temperature-vs-time.webp',
+        alt: 'Simulation plot of ceramic slab center temperature versus time',
+        caption: 'Simulation result: center temperature versus time.',
+        width: 1400,
+        height: 832,
+      },
+      {
+        src: '/evidence/ceramic-temperature-profile.webp',
+        alt: 'Simulation plot of temperature versus position through the ceramic slab',
+        caption: 'Simulation result: temperature profile at t = 300 s.',
+        width: 1400,
+        height: 832,
+      },
+      {
+        src: '/evidence/ceramic-latent-heat-sweep.webp',
+        alt: 'Simulation plot of center-temperature delay versus latent heat',
+        caption: 'Simulation result: delay versus latent heat.',
+        width: 1400,
+        height: 866,
+      },
+    ],
+  },
+  {
+    title: 'N-Body gravity simulator',
+    animation: 'atom',
+    category: 'Computational physics',
+    description: [
+      'A computational physics project exploring gravitational interactions between multiple bodies through numerical simulation.',
+      'The project connects classical mechanics, mathematical modeling, and programming to investigate how interacting gravitational systems evolve over time. In two dimensions, each body feels a softened Newtonian acceleration aᵢ = Σⱼ G mⱼ (rⱼ − rᵢ) / (|rⱼ − rᵢ| + ε)³, with G = 1 and ε = 10⁻⁶.',
+      'The integrator is velocity Verlet. The sandbox includes a star-and-planets preset, the equal-mass figure-eight three-body orbit, click-to-drop bodies, orbital trails, and a live readout of total energy and ΔE/E₀.',
+    ],
+    outcome: 'Interactive 2D gravity sandbox written in Python with NumPy and Matplotlib.',
+    links: [
+      { label: 'GitHub repository', href: 'https://github.com/sheakrehan02-pixel/N-Body-Gravity-Simulator' },
+    ],
+  },
+  {
     title: 'BlindAid',
     animation: 'optic',
     category: 'Assistive engineering',
-    description: 'How can a cane warn someone about obstacles beyond its reach? I co-led the design of a smart mobility cane that uses multidirectional sensors to give real-time feedback.',
-    outcome: 'BlindAid reached the Conrad Challenge Innovation Stage twice, in 2025 and 2026.',
-    sources: conrad,
-    link: 'https://blindaid.world',
+    description: [
+      'BlindAid is an assistive mobility technology project designed to help visually impaired individuals detect obstacles beyond the reach of a conventional cane.',
+      'I co-led the development of a smart cane incorporating multidirectional sensors and real-time feedback to improve environmental awareness.',
+    ],
+    outcome: 'The project advanced to the Innovation Stage of the Conrad Challenge in two consecutive competition cycles, 2025 and 2026.',
+    links: [
+      { label: 'Visit BlindAid', href: 'https://blindaid.world' },
+    ],
+    sources: [...conrad2025, ...conrad2026],
+    video: {
+      src: '/media/blindaid-demo.mp4',
+      label: 'BlindAid demonstration',
+      aria: 'BlindAid project demonstration',
+    },
   },
   {
-    title: 'Predicting Alzheimer’s',
-    animation: 'helix',
-    category: 'Independent research · 2024 – Present',
-    description: 'I studied how changes in the blood–brain barrier could signal early Alzheimer’s disease. I reviewed neuroscience and computational biology research to identify biomarkers for machine learning models.',
-    outcome: 'Dallas Regional Science and Engineering Fair qualifier, 2025 and 2026.',
-    sources: dallasFair,
+    title: 'Project Orbitalis',
+    animation: 'optic',
+    category: 'Conrad Challenge · Aerospace & Aviation · 2025–2026',
+    description: [
+      'Project Orbitalis was our team’s entry in the 2025–2026 Conrad Challenge in the Aerospace & Aviation category.',
+      'The project advanced from the Activation Stage to the Innovation Stage following review by the Conrad Challenge.',
+    ],
+    outcome: 'Advanced from the Activation Stage to the Innovation Stage.',
+    sources: conrad2026,
+    figures: [
+      {
+        src: '/evidence/orbitalis-conrad-email.webp',
+        alt: 'Conrad Challenge email confirming Project Orbitalis advanced from Activation Stage to Innovation Stage in Aerospace and Aviation',
+        caption: 'Conrad Challenge email confirming Project Orbitalis advanced to the Innovation Stage.',
+        width: 602,
+        height: 1308,
+      },
+    ],
   },
   {
-    title: 'Speech & music AI',
+    title: 'PulseStudio',
     animation: 'wave',
-    category: 'Creative technology',
-    description: 'I’m developing two apps for independent practice. The speech trainer uses current events to generate speaking prompts, then analyzes vocal delivery in real time. The second app explores learning through music.',
-    outcome: 'Both applications are in development.',
-  },
-  {
-    title: 'Provolve',
-    animation: 'atom',
-    category: 'Science writing · Founder & lead author',
-    description: 'I founded Provolve to make biomedical research easier to read. I bring together peer-reviewed studies in medicine, biotechnology, neuroscience and public health in long-form articles.',
-    outcome: 'Science communication platform.',
-    link: 'https://provolve.net',
-  },
-  {
-    title: 'Research documentaries',
-    animation: 'reel',
-    category: 'Filmmaking · Creator & investigator',
-    description: 'For my YouTube channel, I start with a scientific or medical problem, review the literature, then build a documentary around a hypothesis and the evidence for possible solutions.',
-    outcome: 'Ongoing documentary series.',
+    category: 'Interactive music application',
+    description: [
+      'PulseStudio is an independently developed interactive music application exploring the intersection of software engineering, creative technology, and music.',
+      'The live studio is a browser practice room with twelve labs covering rhythm, pitch, sound design, pattern, harmony, creativity, tempo, intervals, dynamics, memory, scales, and groove. A listening pretest recommends labs, and progress stays in the browser.',
+      'The application is built with Next.js, TypeScript, Tailwind CSS, and the Web Audio API, using recorded piano and percussion samples alongside synthesized voices in the sound-design and creativity labs.',
+    ],
+    outcome: 'Front-end prototype. There is no account system or cloud sync.',
+    links: [
+      { label: 'Open PulseStudio', href: 'https://pulsestudio-pi.vercel.app/studio/' },
+      { label: 'GitHub repository', href: 'https://github.com/sheakrehan02-pixel/pulsestudio' },
+    ],
   },
 ];
 
 export const experiences = [
+  {
+    title: 'Medical internship',
+    location: 'India',
+    date: 'July 13–31, 2026',
+    result: 'India · Internship under Dr. Gandhamsetty Mohan Babu',
+    description: 'Completed a medical internship involving structured clinical training and observational learning across outpatient and inpatient services. Worked under the guidance and supervision of medical staff, gaining exposure to clinical workflows, hospital services, and patient-care environments.',
+    sources: [{ label: 'Internship certificate', href: '/evidence/internship-certificate.pdf' }],
+  },
   {
     title: 'Asthma and Allergy Center',
     location: 'Frisco, Texas',
     date: 'June 2026 – Present',
     hours: 4,
     ongoing: true,
-    description: 'type texts here',
+    description: 'Shadowed clinical care at an asthma and allergy practice in Frisco, observing outpatient workflows under physician supervision.',
   },
   {
     title: 'Natural Pediatrics',
     location: 'Plano, Texas',
     date: 'June 2025',
     hours: 8,
-    description: 'type texts here',
+    description: 'Shadowed pediatric visits in Plano, observing preventive care, clinical assessment, and physician–patient communication in an outpatient setting.',
   },
   {
     title: 'Dental Hub (Dr. Chakrapani)',
     location: 'Frisco, Texas',
     date: '2024',
     hours: 8,
-    description: 'type texts here',
+    description: 'Shadowed dental care in Frisco, observing clinical workflows and patient communication under the supervising dentist.',
   },
   {
     title: 'SSM Health Rehabilitation Hospital',
     location: 'Bridgeton, Missouri',
     date: 'March 2024',
     hours: 20,
-    description: 'type texts here',
+    description: 'Shadowed hospital medicine at SSM Health Rehabilitation Hospital for 20 hours, observing inpatient rehabilitation care and coordination among the clinical team.',
   },
   {
     title: 'Community Medical Camp',
     location: 'India',
     date: '2024',
-    description: 'type texts here',
+    description: 'Volunteered at a community medical camp in India that served approximately 100 patients, assisting with intake and care coordination under the medical team.',
+  },
+  {
+    title: 'Lifted Hospice',
+    location: 'Volunteer',
+    date: 'Volunteer',
+    hours: 2,
+    result: 'Volunteer · 2 hours',
+    description: 'Volunteer, Lifted Hospice — 2 hours. Worked on musical arts and crafts to help patients.',
   },
 ];
 
@@ -121,24 +261,38 @@ export const stats = [
 
 export const achievements = [
   {
-    title: 'Conrad Challenge',
-    subtitle: '2025, 2026',
-    result: 'Innovation Stage qualifier · 2 years',
-    description: 'Our team advanced with BlindAid, a mobility cane that uses sensors to warn users of nearby obstacles.',
-    sources: conrad,
+    title: 'American Invitational Mathematics Examination',
+    subtitle: '2027 AIME',
+    result: 'AIME qualifier · AMC 12A 96/150',
+    description: 'Qualified for the 2027 AIME with an AMC 12A score of 96/150. The AIME qualification threshold for the 2026 AMC 12 cycle is 85/150, so this score is 11 points above the cutoff.',
+    sources: [{
+      label: 'MAA · 2027 AIME qualification thresholds',
+      href: 'https://maa.org/news/maa-announces-official-testing-centers-for-the-2027-american-invitational-mathematics-examination/',
+    }],
+  },
+  {
+    title: 'Conrad Challenge · BlindAid',
+    subtitle: '2025',
+    result: 'Innovation Stage',
+    description: 'In the 2025 Conrad Challenge cycle, our team advanced to the Innovation Stage with BlindAid, a smart mobility cane that uses sensors to warn users of nearby obstacles.',
+    sources: conrad2025,
+  },
+  {
+    title: 'Conrad Challenge · Project Orbitalis',
+    subtitle: '2026',
+    result: 'Activation Stage to Innovation Stage',
+    description: 'In the 2025–2026 Conrad Challenge, Project Orbitalis advanced from the Activation Stage to the Innovation Stage in Aerospace & Aviation. This is a separate project from BlindAid.',
+    sources: [
+      ...conrad2026,
+      { label: 'Conrad Challenge advancement email', href: '/evidence/orbitalis-conrad-email.webp' },
+    ],
   },
   {
     title: 'Dallas Regional Science and Engineering Fair',
-    subtitle: '2025, 2026',
-    result: 'Regional qualifier · 2 years',
-    description: 'Qualified for two consecutive fairs with independent research on early Alzheimer’s prediction and biomaterials for wildfire-resilient infrastructure.',
-    sources: dallasFair,
-  },
-  {
-    title: 'Hebron & The Colony Debate Tournament',
-    subtitle: '2025',
-    result: 'Semifinalist',
-    description: 'Reached the semifinal round in a field of nearly 40 entries.',
+    subtitle: '2026',
+    result: 'Regional qualifier',
+    description: 'Qualified for the 2026 Dallas Regional Science and Engineering Fair with the ceramic heat-conduction science-fair project.',
+    sources: dallasFair2026,
   },
   {
     title: 'Business Professionals of America',
@@ -158,65 +312,65 @@ export const achievements = [
 
 export const activities = [
   {
-    title: 'Biology & Research Club',
+    title: 'Biology Research Club',
     role: 'Member',
-    period: '2024 – Present',
-    description: 'type texts here',
+    period: 'Current',
+    description: 'Participate in biology-focused scientific exploration and collaborative learning with other students.',
   },
   {
-    title: 'USA Biology Bowl',
-    role: 'Participant',
-    period: '2025 – Present',
-    description: 'type texts here',
+    title: 'Debate and Speech',
+    role: 'Extemporaneous speaking',
+    period: 'Through 2026',
+    description: 'A past activity through 2026, focused on researching and delivering speeches on current issues.',
   },
   {
-    title: 'Debate & Speech',
-    role: 'Extemporaneous Speaking · 200+ hours',
-    period: '2024 – Present',
-    description: 'type texts here',
-  },
-  {
-    title: 'Music Production',
-    role: 'Producer · 20+ original tracks',
-    period: '2024 – Present',
-    description: 'type texts here',
+    title: 'Null_Hypothesis',
+    role: 'Scientific communication',
+    period: 'YouTube',
+    description: 'I publish short scientific explanations on physics and related questions.',
+    sources: [
+      { label: 'Could A Human Survive On Miller’s Planet for 24 Hours?', href: 'https://www.youtube.com/watch?v=rfv_lgBLdrw' },
+      { label: 'ArrowOfTime', href: 'https://www.youtube.com/watch?v=uqqdyf21yLk' },
+      { label: 'Concerns Regarding Parabens', href: 'https://www.youtube.com/watch?v=mKSH0aXFHYg' },
+      { label: 'Channel · @Simplify_It_R', href: 'https://www.youtube.com/@Simplify_It_R' },
+    ],
   },
 ];
 
 export const skillCategories = [
   {
-    title: 'Clinical Certifications',
-    skills: ['CPR Certification', 'First Aid Certification', 'AED Certification'],
+    title: 'Programming',
+    skills: ['Python', 'TypeScript', 'JavaScript', 'HTML', 'CSS'],
   },
   {
-    title: 'Web / UI/UX',
-    skills: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Three.js'],
+    title: 'Software development',
+    skills: ['Next.js', 'React', 'Astro', 'Tailwind CSS', 'Vite', 'Three.js', 'Web Audio API'],
   },
   {
-    title: 'AI / ML Tools',
-    skills: ['Python', 'TensorFlow', 'PyTorch', 'Scikit-learn', 'Neural Networks'],
+    title: 'Scientific computing',
+    skills: ['NumPy', 'pandas', 'SciPy', 'Matplotlib', 'Lightkurve'],
   },
   {
-    title: 'Research Tools',
-    skills: ['Literature Review', 'Data Analysis', 'Biomedical Research', 'Scientific Writing'],
+    title: 'Numerical simulation',
+    skills: ['Explicit finite-difference heat transfer', 'Velocity Verlet integration', 'N-body gravitation'],
   },
   {
-    title: 'Engineering + Prototyping',
-    skills: ['Hardware Design', 'Sensor Integration', 'Rapid Prototyping', 'CAD'],
+    title: 'Machine learning',
+    skills: ['scikit-learn', 'Logistic regression', 'Random Forest', 'SHAP'],
   },
 ];
 
 export const goals = [
   {
-    title: 'Medical & Biotech Research',
-    description: 'type texts here',
+    title: 'Mathematics, physics, and medicine',
+    description: 'I am particularly interested in the intersection of mathematics, physics, and medicine. One of my central intellectual goals is to identify mathematical connections within healthcare and biological systems, exploring how mathematical modeling and computational methods can provide new ways of understanding complex biomedical problems.',
   },
   {
-    title: 'Healthcare Innovation & Entrepreneurship',
-    description: 'type texts here',
+    title: 'Physical systems and interdisciplinary insight',
+    description: 'I am also interested in the fundamental principles governing physical systems and how ideas from different scientific disciplines can be combined to generate new insights.',
   },
   {
-    title: 'Science Communication & Engagement',
-    description: 'type texts here',
+    title: 'Medicine and scientific research',
+    description: 'Ultimately, I hope to pursue a career combining medicine and scientific research, contributing to scientific progress through interdisciplinary thinking and mathematical reasoning.',
   },
 ];

@@ -4,7 +4,7 @@ Next.js portfolio with a space gallery, local audio, and a four-person Mount Rus
 
 Run `npm ci` and `npm run dev`, then open [localhost:3000](http://localhost:3000). Stop development before running `npm run build` and `npm start`.
 
-Edit projects, school data, and experience in `lib/portfolio.ts`. Search that file for `type texts here` to fill the personal copy. Competition source links describe event sizes and formats, not individual rankings. If `public/media/conrad-video.mp4` is present at build time, BlindAid includes its presentation. The large original video is not committed or deployed.
+Edit projects, school data, and experience in `lib/portfolio.ts`. Competition source links describe event sizes and formats, not individual rankings. BlindAid includes a compressed demonstration at `public/media/blindaid-demo.mp4`. Supporting evidence lives in `public/evidence/`.
 
 Academic stats and projects each reference a Blender render by name. Keep its silent MP4 and matching WebP still together in `public/space/`. Only visible animations play; visitors who prefer reduced motion get the stills.
 

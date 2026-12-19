@@ -41,7 +41,7 @@ export default function Academics() {
 
   return (
     <div className="school">
-      <h3>Centennial High School <small className="mono">Frisco, Texas</small></h3>
+      <h3>Centennial High School <small className="mono">Frisco ISD · Frisco, Texas</small></h3>
       <dl ref={metrics}>
         {stats.map(({ label, value, unit, animation }) => (
           <div key={label}>

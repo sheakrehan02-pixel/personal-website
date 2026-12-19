@@ -30,7 +30,7 @@ function About() {
         <div>
           <div className="eyebrow"><Star /> 01 &nbsp;/&nbsp; Profile</div>
           <h2>About me<span>.</span></h2>
-          <p>{introduction.about}</p>
+          {introduction.about.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
         </div>
         <figure className="telescope">
           <Image src="/space/hubble.webp" width={1920} height={1276} alt="Hubble Space Telescope floating above Earth" unoptimized />
@@ -77,7 +77,7 @@ export default function Home() {
       <main>
         <Hero />
         <About />
-        <Projects video={existsSync('public/media/conrad-video.mp4')} />
+        <Projects video={existsSync('public/media/blindaid-demo.mp4')} />
         <Experience />
         <Inspirations />
       </main>

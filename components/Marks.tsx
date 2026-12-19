@@ -1,7 +1,7 @@
-export function CompetitionSources({ sources }: { sources: { label: string; href: string }[] }) {
+export function CompetitionSources({ sources, heading = 'Competition figures' }: { sources: { label: string; href: string }[]; heading?: string }) {
   return (
-    <aside aria-label="Competition context" className="competition-sources">
-      <div className="mono">Competition figures</div>
+    <aside aria-label={heading} className="competition-sources">
+      <div className="mono">{heading}</div>
       {sources.map(source => (
         <a key={source.href} href={source.href} target="_blank" rel="noopener noreferrer">
           {source.label} <Arrow angle={-45} size={15} />

@@ -10,7 +10,7 @@ const manrope = localFont({
 
 export const metadata: Metadata = {
   title: 'Rehan Sheak — Student & Researcher',
-  description: 'Rehan Sheak’s portfolio of biomedical research, engineering projects, and explorations in mathematics and physics.',
+  description: 'Rehan Sheak’s portfolio of mathematics, physics, computational science, and interdisciplinary projects in medicine and scientific communication.',
 };
 
 export const viewport: Viewport = { themeColor: '#040507' };

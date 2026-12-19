@@ -20,23 +20,29 @@ export function Projects({ video }: { video: boolean }) {
               <h3>
                 <button aria-expanded={active === i} aria-controls={`project-${i}`}
                   onClick={() => select(active === i ? -1 : i)}>
-                  <small className="mono">0{i + 1}</small>{project.title}
+                  <small className="mono">{String(i + 1).padStart(2, '0')}</small>{project.title}
                   <Arrow angle={active === i ? 90 : -45} />
                 </button>
               </h3>
               <div id={`project-${i}`} hidden={active !== i} className="project-info">
                 <div className="mono">{project.category}</div>
                 {active === i && <RenderLoop name={project.animation} />}
-                <p>{project.description}</p>
+                {project.description.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
                 <p>{project.outcome}</p>
                 {project.sources && <CompetitionSources sources={project.sources} />}
-                {project.link && <a href={project.link} target="_blank" rel="noopener noreferrer">Visit project <Arrow angle={-45} size={16} /></a>}
-                {i === 0 && video && active === i && (
+                {project.links && <CompetitionSources sources={project.links} heading="Project links" />}
+                {project.figures?.map(figure => (
+                  <figure className="evidence" key={figure.src}>
+                    <Image src={figure.src} alt={figure.alt} width={figure.width} height={figure.height} unoptimized />
+                    <figcaption className="mono">{figure.caption}</figcaption>
+                  </figure>
+                ))}
+                {project.video && video && active === i && (
                   <details onToggle={event => {
                     if (!event.currentTarget.open) event.currentTarget.querySelector('video')?.pause();
                   }}>
-                    <summary>Conrad Challenge presentation</summary>
-                    <video aria-label="BlindAid presentation" src="/media/conrad-video.mp4" controls preload="none" playsInline />
+                    <summary>{project.video.label}</summary>
+                    <video aria-label={project.video.aria} src={project.video.src} controls preload="none" playsInline />
                   </details>
                 )}
               </div>
