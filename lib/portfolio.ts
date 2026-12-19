@@ -181,9 +181,8 @@ export const experiences = [
   {
     title: 'Asthma and Allergy Center',
     location: 'Frisco, Texas',
-    date: 'June 2026 – Present',
+    date: 'June 2026',
     hours: 4,
-    ongoing: true,
     description: 'Shadowed clinical care at an asthma and allergy practice in Frisco, observing outpatient workflows under physician supervision.',
   },
   {
@@ -196,7 +195,7 @@ export const experiences = [
   {
     title: 'Dental Hub (Dr. Chakrapani)',
     location: 'Frisco, Texas',
-    date: '2024',
+    date: '2025–2026',
     hours: 8,
     description: 'Shadowed dental care in Frisco, observing clinical workflows and patient communication under the supervising dentist.',
   },
@@ -210,16 +209,16 @@ export const experiences = [
   {
     title: 'Community Medical Camp',
     location: 'India',
-    date: '2024',
+    date: '2025',
     description: 'Volunteered at a community medical camp in India that served approximately 100 patients, assisting with intake and care coordination under the medical team. I was mentioned in local newspaper coverage of the camp.',
   },
   {
     title: 'Lifted Hospice',
     location: 'Volunteer',
-    date: 'Volunteer',
+    date: 'Enrolled volunteer',
     hours: 2,
-    result: 'Volunteer · 2 hours',
-    description: 'Volunteer, Lifted Hospice — 2 hours. Worked on musical arts and crafts to help patients.',
+    result: 'Enrolled volunteer · 2 hours',
+    description: 'Enrolled Lifted Hospice volunteer. Worked 2 hours on musical arts and crafts to help patients.',
   },
 ];
 
@@ -278,25 +277,44 @@ export const achievements = [
     description: 'Competed in molecular biology, genetics, physiology, ecology and biochemistry.',
     sources: [{ label: 'Open round format · 90 questions in 120 minutes', href: 'https://biologybowl.org/competition/' }],
   },
+  {
+    title: 'International Biology Battle',
+    subtitle: 'May 2, 2026',
+    result: 'Participant',
+    description: 'Received a Certificate of Achievement as a participant in the 2026 International Biology Battle, awarded for biological knowledge and scientific reasoning.',
+    sources: [{ label: '2026 certificate of achievement', href: '/evidence/international-biology-battle-2026.webp' }],
+  },
 ];
 
 export const activities = [
   {
     title: 'Biology Research Club',
     role: 'Member',
-    period: 'Current',
-    description: 'Participate in biology-focused scientific exploration and collaborative learning with other students.',
+    period: '2024–2025',
+    description: 'Member during freshman year, participating in biology-focused scientific exploration and collaborative learning.',
+  },
+  {
+    title: 'Biology Club',
+    role: 'Member',
+    period: 'Through 2026',
+    description: 'Member of Biology Club through 2026. This is a separate club from Biology Research Club.',
+  },
+  {
+    title: 'Mu Alpha Theta',
+    role: 'Member',
+    period: 'March 2026 – Present',
+    description: 'Member of Mu Alpha Theta, the mathematics honor society.',
   },
   {
     title: 'Debate and Speech',
     role: 'Extemporaneous speaking',
-    period: 'Through 2026',
-    description: 'A past activity through 2026, focused on researching and delivering speeches on current issues.',
+    period: 'March 2024 – 2026',
+    description: 'Researched and delivered speeches on current issues.',
   },
   {
     title: 'Null_Hypothesis',
     role: 'Scientific communication',
-    period: 'YouTube',
+    period: 'March 2025 – Present',
     description: 'I publish short scientific explanations on physics and related questions.',
     sources: [
       { label: 'Could A Human Survive On Miller’s Planet for 24 Hours?', href: 'https://www.youtube.com/watch?v=rfv_lgBLdrw' },

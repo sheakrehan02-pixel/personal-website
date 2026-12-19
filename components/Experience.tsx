@@ -52,8 +52,8 @@ const categories: Category[] = [
     name: 'Activities',
     photo: 'iss022e068631',
     caption: 'Guitar in the ISS Cupola',
-    metric: '3',
-    label: 'Activities and scientific communication',
+    metric: '5',
+    label: 'Clubs, debate, and scientific communication',
     entries: activities.map(item => ({ ...item, date: item.period, result: item.role })),
   },
   {
