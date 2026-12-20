@@ -288,7 +288,7 @@ export const achievements = [
 
 export const activities = [
   {
-    title: 'Biology Research Club',
+    title: 'Research Club',
     role: 'Member',
     period: '2024–2025',
     description: 'Member during freshman year, participating in biology-focused scientific exploration and collaborative learning.',
@@ -297,7 +297,7 @@ export const activities = [
     title: 'Biology Club',
     role: 'Member',
     period: 'Through 2026',
-    description: 'Member of Biology Club through 2026. This is a separate club from Biology Research Club.',
+    description: 'Member of Biology Club through 2026. This is a separate club from Research Club.',
   },
   {
     title: 'Mu Alpha Theta',
