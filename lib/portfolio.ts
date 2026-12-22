@@ -107,8 +107,8 @@ export const projects = [
     category: 'Computational physics',
     description: [
       'A computational physics project exploring gravitational interactions between multiple bodies through numerical simulation.',
-      'The project connects classical mechanics, mathematical modeling, and programming to investigate how interacting gravitational systems evolve over time. In two dimensions, each body feels a softened Newtonian acceleration aᵢ = Σⱼ G mⱼ (rⱼ − rᵢ) / (|rⱼ − rᵢ| + ε)³, with G = 1 and ε = 10⁻⁶.',
-      'The integrator is velocity Verlet. The sandbox includes a star-and-planets preset, the equal-mass figure-eight three-body orbit, click-to-drop bodies, orbital trails, and a live readout of total energy and ΔE/E₀.',
+      'The project connects classical mechanics, mathematical modeling, and programming to investigate how interacting gravitational systems evolve over time. In two dimensions, each body feels a softened Newtonian acceleration aᵢ = Σⱼ G mⱼ (rⱼ − rᵢ) / (|rⱼ − rᵢ|² + ε²)^(3/2), which is exactly the slope of its softened potential.',
+      'The integrator is velocity Verlet, with finer steps during close passes, so a body dropped into the star no longer creates energy out of nothing. The sandbox includes a star-and-planets preset, the equal-mass figure-eight three-body orbit, click-to-drop bodies, orbital trails, and a live readout of total energy and ΔE/E₀.',
     ],
     outcome: 'Interactive 2D gravity sandbox written in Python with NumPy and Matplotlib.',
     links: [
