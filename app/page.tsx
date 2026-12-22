@@ -50,7 +50,6 @@ function Contact() {
         <div className="eyebrow"><Star /> 05 &nbsp;/&nbsp; Contact</div>
         <h2>Get in touch<span>.</span></h2>
         <a className="email" href="mailto:sheak.rehan02@gmail.com">sheak.rehan02@gmail.com <Arrow angle={-45} size={28} /></a>
-        <a className="phone" href="tel:+14692686363">469-268-6363</a>
         <div className="signoff">
           <a href="#home" aria-label="Rehan Sheak home"><Monogram /></a>
           <details>

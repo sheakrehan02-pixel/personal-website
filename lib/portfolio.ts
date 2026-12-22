@@ -61,17 +61,18 @@ export const projects = [
     ],
   },
   {
-    title: 'Alzheimer’s classification pipeline',
+    title: 'What an Alzheimer’s dataset really teaches a model',
     animation: 'helix',
-    category: 'Independent machine learning · in progress',
+    category: 'Independent machine learning · dataset audit',
     description: [
-      'An ongoing independent machine-learning project exploring binary classification using a publicly available synthetic Alzheimer’s disease dataset.',
-      'The project implements an end-to-end computational workflow involving data validation, preprocessing, exploratory analysis, model training, and evaluation. The current pipeline processes 2,149 synthetic patient-like records and implements logistic regression and Random Forest classifiers. It also incorporates evaluation approaches including accuracy, F1-score, ROC-AUC, cross-validation, bootstrap confidence intervals, and feature-set ablation.',
-      'The project is an evolving exploration of machine learning, computational biology, and data-driven approaches to understanding biomedical datasets. The dataset is synthetic, the work is not an ADNI study, and the models are not a clinically validated diagnostic tool.',
+      'I started by training models to predict the diagnosis in a public synthetic Alzheimer’s dataset of 2,149 records. A random forest reached about 95% accuracy, and I wanted to know why it stopped there.',
+      'The labels turned out to follow one short rule: two or more warning signs, plus a memory-test score below 24. On rows it had never seen, the rule matched 95.6% of labels, while the random forest with all 32 columns matched 94.9%. The remaining 4% of rows look like random noise.',
+      'So models that score about 95% on this dataset are rediscovering a rule, not learning about disease. The dataset is synthetic, its author has not confirmed the rule, and nothing here is a diagnostic tool.',
     ],
-    outcome: 'Work in progress. Reported scores describe this synthetic file only and do not generalize to real patients.',
+    outcome: 'The same rule came out of 20 out of 20 random splits of the data.',
     links: [
       { label: 'GitHub repository', href: 'https://github.com/sheakrehan02-pixel/alzheimers-classification-pipeline' },
+      { label: 'Full write-up of the audit', href: 'https://github.com/sheakrehan02-pixel/alzheimers-classification-pipeline/blob/main/LABEL_AUDIT.md' },
       { label: 'Original Kaggle dataset', href: 'https://www.kaggle.com/datasets/rabieelkharoua/alzheimers-disease-dataset' },
     ],
   },
@@ -82,7 +83,8 @@ export const projects = [
     description: [
       'A computational science-fair project exploring transient heat conduction through ceramic materials using numerical simulation.',
       'Implemented in Python, the project models one-dimensional heat transfer through a 20 mm ceramic slab using an explicit finite-difference method. The simulation compares a conventional ceramic model with a simplified phase-change scenario incorporating temperature-dependent effective heat capacity and a latent-heat term.',
-      'The project explores numerical heat-transfer modeling, temperature evolution, and the mathematical representation of thermal behavior. All numerical results are simulation outputs, not experimental measurements.',
+      'My first model overstated the benefit, because it treated the whole slab as phase-change material. I rebuilt it as a true mixture. With 20% phase-change material, the middle of the slab takes about 40% longer to reach 100 °C, not 284%. Most of that delay comes from the mixture conducting heat more slowly, not from melting.',
+      'The new solver matches the exact mathematical solution for plain ceramic to within 0.1%. All results are simulation outputs, not experimental measurements.',
     ],
     outcome: 'Science-fair computational study. The repository reports model results only; no physical ceramic samples were tested in that code.',
     links: [
@@ -159,7 +161,7 @@ export const projects = [
     description: [
       'PulseStudio is an independently developed interactive music application exploring the intersection of software engineering, creative technology, and music.',
       'The live studio is a browser practice room with twelve labs covering rhythm, pitch, sound design, pattern, harmony, creativity, tempo, intervals, dynamics, memory, scales, and groove. A listening pretest recommends labs, and progress stays in the browser.',
-      'The application is built with Next.js, TypeScript, Tailwind CSS, and the Web Audio API, using recorded piano and percussion samples alongside synthesized voices in the sound-design and creativity labs.',
+      'The application is built with Next.js, TypeScript, Tailwind CSS, and the Web Audio API, using recorded piano, percussion, and orchestral samples. The rhythm lab schedules beats on the audio clock and shows how many milliseconds early or late each tap was.',
     ],
     outcome: 'Front-end prototype. There is no account system or cloud sync.',
     links: [
