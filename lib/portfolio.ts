@@ -61,19 +61,20 @@ export const projects = [
     ],
   },
   {
-    title: 'What an Alzheimer’s dataset really teaches a model',
+    title: 'Reading Alzheimer’s from handwriting',
     animation: 'helix',
-    category: 'Independent machine learning · dataset audit',
+    category: 'Independent machine learning · real patient data',
     description: [
-      'I started by training models to predict the diagnosis in a public synthetic Alzheimer’s dataset of 2,149 records. A random forest reached about 95% accuracy, and I wanted to know why it stopped there.',
-      'The labels turned out to follow one short rule: two or more warning signs, plus a memory-test score below 24. On rows it had never seen, the rule matched 95.6% of labels, while the random forest with all 32 columns matched 94.9%. The remaining 4% of rows look like random noise.',
-      'So models that score about 95% on this dataset are rediscovering a rule, not learning about disease. The dataset is synthetic, its author has not confirmed the rule, and nothing here is a diagnostic tool.',
+      'This project uses DARWIN, a public set of handwriting measurements from 174 people, 89 of them with Alzheimer’s disease. Each person did 25 short writing tasks on a tablet.',
+      'The question was how much of the signal is simply time. One number, a person’s average time per task, separates the two groups with an AUC of 0.91. A random forest using all 450 measurements reaches 0.96. So slowness explains most of it, and the pen movements add something real on top.',
+      'It also tests a common mistake. Choosing the best 20 measurements before splitting the data gives 64% accuracy even when the diagnoses are shuffled, where 50% is the honest answer.',
+      'An earlier version used a popular Kaggle file. The labels in that file turned out to follow a five-column rule, so it could not teach a model anything about the disease. That audit is in the same repository.',
     ],
-    outcome: 'The same rule came out of 20 out of 20 random splits of the data.',
+    outcome: 'A student study of 174 people from one source. It is not a diagnostic tool.',
     links: [
       { label: 'GitHub repository', href: 'https://github.com/sheakrehan02-pixel/alzheimers-classification-pipeline' },
-      { label: 'Full write-up of the audit', href: 'https://github.com/sheakrehan02-pixel/alzheimers-classification-pipeline/blob/main/LABEL_AUDIT.md' },
-      { label: 'Original Kaggle dataset', href: 'https://www.kaggle.com/datasets/rabieelkharoua/alzheimers-disease-dataset' },
+      { label: 'Audit of the synthetic dataset', href: 'https://github.com/sheakrehan02-pixel/alzheimers-classification-pipeline/blob/main/LABEL_AUDIT.md' },
+      { label: 'DARWIN dataset at UCI', href: 'https://archive.ics.uci.edu/dataset/732/darwin' },
     ],
   },
   {
@@ -82,9 +83,10 @@ export const projects = [
     category: 'Computational science-fair project',
     description: [
       'A computational science-fair project exploring transient heat conduction through ceramic materials using numerical simulation.',
-      'Implemented in Python, the project models one-dimensional heat transfer through a 20 mm ceramic slab using an explicit finite-difference method. The simulation compares a conventional ceramic model with a simplified phase-change scenario incorporating temperature-dependent effective heat capacity and a latent-heat term.',
-      'My first model overstated the benefit, because it treated the whole slab as phase-change material. I rebuilt it as a true mixture. With 20% phase-change material, the middle of the slab takes about 40% longer to reach 100 °C, not 284%. Most of that delay comes from the mixture conducting heat more slowly, not from melting.',
-      'The new solver matches the exact mathematical solution for plain ceramic to within 0.1%. All results are simulation outputs, not experimental measurements.',
+      'The Python model follows heat through a 20 mm slab with one face held at 800 °C. My first version compared plain ceramic with ceramic that stores extra heat as a wax-like filler melts. It overstated the benefit, because it treated the whole slab as filler. Rebuilt as a true mixture, the delay at mid-depth fell from 284% to about 40%.',
+      'The newer model asks what fire tests ask: how long until the cold face rises by 139 °C? With 20% filler, wax adds 36% to that time, but it burns. Aluminium hydroxide, which does not burn, adds 37%, as long as its particles conduct heat no better than the ceramic. If they conduct much better, the gain disappears.',
+      'A sweep shows the general rule: a filler protects best when it absorbs heat just below the temperature you are trying to stay under.',
+      'The solver matches the exact solution for plain ceramic to within 0.1%. These are simulation results, not measurements.',
     ],
     outcome: 'Science-fair computational study. The repository reports model results only; no physical ceramic samples were tested in that code.',
     links: [
@@ -160,8 +162,8 @@ export const projects = [
     category: 'Interactive music application',
     description: [
       'PulseStudio is an independently developed interactive music application exploring the intersection of software engineering, creative technology, and music.',
-      'The live studio is a browser practice room with twelve labs covering rhythm, pitch, sound design, pattern, harmony, creativity, tempo, intervals, dynamics, memory, scales, and groove. A listening pretest recommends labs, and progress stays in the browser.',
-      'The application is built with Next.js, TypeScript, Tailwind CSS, and the Web Audio API, using recorded piano, percussion, and orchestral samples. The rhythm lab schedules beats on the audio clock and shows how many milliseconds early or late each tap was.',
+      'The live studio is a browser practice room with twelve labs covering rhythm, pitch, sound design, pattern, harmony, creativity, tempo, intervals, dynamics, memory, scales, and groove. A 12-question listening test recommends labs, and progress stays in the browser.',
+      'The application is built with Next.js, TypeScript, Tailwind CSS, and the Web Audio API, using recorded piano, percussion, and orchestral samples. The rhythm lab schedules beats on the audio clock and shows how many milliseconds early or late each tap was. Every listening question is generated from sound events, and automated tests check that each answer matches what is played.',
     ],
     outcome: 'Front-end prototype. There is no account system or cloud sync.',
     links: [
